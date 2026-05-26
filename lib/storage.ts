@@ -1,15 +1,19 @@
-import { Car } from '@/types/car'
-
 const STORAGE_KEY = 'dream-garage'
 
-export function saveGarage(cars: Car[]) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(cars))
-}
+export function getGarage() {
+  if (typeof window === 'undefined') {
+    return []
+  }
 
-export function getGarage(): Car[] {
   const data = localStorage.getItem(STORAGE_KEY)
 
-  if (!data) return []
+  return data ? JSON.parse(data) : []
+}
 
-  return JSON.parse(data)
+export function saveGarage(cars: any[]) {
+  if (typeof window === 'undefined') {
+    return
+  }
+
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(cars))
 }
