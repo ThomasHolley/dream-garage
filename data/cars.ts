@@ -298,5 +298,16 @@ price: 350000,
 image: '/cars/gt-black.jpg',
 category: ['Track'],
 description: 'Track beast.'
+},
+{
+id: 'renault-twingo-first-edition',
+brand: 'Renault',
+model: 'Twingo First Edition',
+year: 1999,
+horsepower: 50,
+price: 1000,
+image: '/cars/twingo.jpg',
+category: ['City'],
+description: 'Little Frog.'
 }
 ]
